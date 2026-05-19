@@ -1,0 +1,4 @@
+rules:
+  - field: address
+    required: true
+    pattern: "^https?://.+"

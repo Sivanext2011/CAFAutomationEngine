@@ -1,0 +1,15 @@
+type: map
+mapping:
+  address: $address
+  secured: $secured
+  compression: $compression
+  nfProfileValidation: $nfProfileValidation
+  nfServiceType: $nfServiceType
+  appGrp: $appGrp
+  failureCodes: $failureCodes
+defaults:
+  secured: true
+  compression: true
+  nfProfileValidation: true
+  nfServiceType: "nfservices"
+  appGrp: "global"

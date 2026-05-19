@@ -1,0 +1,142 @@
+# Command Registry - All CLI commands defined here
+# Change commands without touching code
+
+beamctl:
+  nrf:
+    list-servers:
+      args: ["nrf-config", "list-nrf-servers"]
+      stdin: false
+    add-server:
+      args: ["nrf-config", "add-nrf-server"]
+      stdin: true
+    delete-server:
+      args: ["nrf-config", "delete-nrf-server"]
+      stdin: false
+      append_id: true
+    get-server:
+      args: ["nrf-config", "get-nrf-server"]
+      stdin: false
+      append_id: true
+    list-oauth-servers:
+      args: ["nrf-config", "list-nrf-oauth-servers"]
+      stdin: false
+    add-oauth-server:
+      args: ["nrf-config", "add-nrf-oauth-server"]
+      stdin: true
+    delete-oauth-server:
+      args: ["nrf-config", "delete-nrf-oauth-server"]
+      stdin: false
+      append_id: true
+    list-registration-properties:
+      args: ["nrf-config", "list-registration-properties"]
+      stdin: false
+    update-registration-properties:
+      args: ["nrf-config", "update-registration-properties"]
+      stdin: true
+
+  nf-profile:
+    list:
+      args: ["nf-profile-config", "list-nf-profile-config"]
+      stdin: false
+    update:
+      args: ["nf-profile-config", "update-nf-profile-config"]
+      stdin: true
+      append_id: true
+    delete:
+      args: ["nf-profile-config", "delete-nf-profile-config"]
+      stdin: false
+      append_id: true
+
+  sdp:
+    list-realms:
+      args: ["external-rating", "list-realms"]
+      stdin: false
+    update-realms:
+      args: ["external-rating", "update-realms"]
+      stdin: true
+    list-peers:
+      args: ["external-rating", "list-peers"]
+      stdin: false
+    update-peers:
+      args: ["external-rating", "update-peers"]
+      stdin: true
+
+  config:
+    set:
+      args: ["config", "set-config", "--key", "{{key}}", "--value", "{{value}}"]
+      stdin: false
+    login:
+      args: ["login", "-u", "{{username}}", "-p", "{{password_file}}", "-t", "{{iam_url}}"]
+      stdin: false
+      auto_accept: true
+
+  diameter:
+    add-proxy:
+      args: ["diameter-config", "add-diameter-proxy"]
+      stdin: true
+    add-peer:
+      args: ["diameter-config", "add-diameter-peer"]
+      stdin: true
+    get-proxies:
+      args: ["diameter-config", "get-diameter-proxies"]
+      stdin: false
+      append_id: true
+    get-peers:
+      args: ["diameter-config", "get-diameter-peers"]
+      stdin: false
+      append_id: true
+    get-all-config:
+      args: ["diameter-config", "get-all-diameter-config"]
+      stdin: false
+    get-appgroups:
+      args: ["diameter-config", "get-diameter-appgroups"]
+      stdin: false
+    delete-appgroup:
+      args: ["diameter-config", "delete-diameter-appgroup"]
+      stdin: false
+      append_id: true
+    set-restrict-peer-list:
+      args: ["diameter-config", "set-restrict-peer-list"]
+      stdin: true
+    set-send-reply-unknown:
+      args: ["diameter-config", "set-send-reply-unknown"]
+      stdin: true
+    add-own-identity:
+      args: ["diameter-config", "add-own-diameter-identity"]
+      stdin: true
+    get-own-identities:
+      args: ["diameter-config", "get-own-diameter-identities"]
+      stdin: false
+      append_id: true
+
+bamctl:
+  sub-acct-loc:
+    list:
+      args: ["subscriber-account-location", "list"]
+      stdin: false
+    list-partitions:
+      args: ["subscriber-account-location", "list-partitions"]
+      stdin: false
+    create:
+      args: ["subscriber-account-location", "create"]
+      stdin: true
+    edit:
+      args: ["subscriber-account-location", "edit"]
+      stdin: true
+      append_id: true
+    delete:
+      args: ["subscriber-account-location", "delete"]
+      stdin: false
+      append_id: true
+
+  config:
+    login:
+      args: ["login", "-u", "{{username}}", "-p", "{{password_file}}", "-t", "{{iam_url}}"]
+      stdin: false
+      auto_accept: true
+
+kubectl:
+  exec-peerlist:
+    args: ["{{kubeconfig_flag}}", "-n", "{{namespace}}", "exec", "-it", "eric-bss-cha-diameter-lb-0", "--", "client", "peerlist"]
+    stdin: false
+    use_script_tty: true

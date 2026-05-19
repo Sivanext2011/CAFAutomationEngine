@@ -1,0 +1,24 @@
+name: "Diameter Bulk Add"
+description: "Add diameter proxies and peers in bulk"
+category: "diameter"
+
+steps:
+  - id: add-proxies
+    type: loop
+    items: "{{input.proxies}}"
+    do:
+      type: execute
+      cli: beamctl
+      args: ["diameter-config", "add-diameter-proxy"]
+      stdin: "{{item}}"
+    on_fail: continue
+
+  - id: add-peers
+    type: loop
+    items: "{{input.peers}}"
+    do:
+      type: execute
+      cli: beamctl
+      args: ["diameter-config", "add-diameter-peer"]
+      stdin: "{{item}}"
+    on_fail: continue

@@ -1,0 +1,9 @@
+name: "Mediation - List Destinations"
+description: "List publishing destination partitions"
+category: "mediation"
+
+steps:
+  - id: list
+    type: execute
+    cli: beamctl
+    args: ["pub-dest-config-v2", "list-partitions"]

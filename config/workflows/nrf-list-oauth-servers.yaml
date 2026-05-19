@@ -1,0 +1,9 @@
+name: "NRF List OAuth Servers"
+description: "List NRF OAuth servers"
+category: "nrf"
+
+steps:
+  - id: list
+    type: execute
+    cli: beamctl
+    args: ["nrf-config", "list-nrf-oauth-servers"]

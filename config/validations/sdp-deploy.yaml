@@ -1,0 +1,4 @@
+rules:
+  - field: entries
+    required: true
+    min_items: 1

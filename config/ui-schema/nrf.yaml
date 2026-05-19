@@ -1,0 +1,41 @@
+name: "NRF Servers"
+category: "nrf"
+icon: "🌐"
+description: "NRF Server and OAuth Server management"
+
+workflows:
+  add-server: nrf-add-server
+  list-servers: nrf-list-servers
+  delete-server: nrf-delete-server
+  add-oauth: nrf-add-oauth-server
+  list-oauth: nrf-list-oauth-servers
+  list-profile: nf-profile-list
+  update-profile: nf-profile-update
+
+fields:
+  - key: address
+    label: "NRF Address"
+    type: text
+    required: true
+    placeholder: "https://nrf.example.com:3002"
+  - key: secured
+    label: "Secured (HTTPS)"
+    type: boolean
+    default: true
+  - key: compression
+    label: "Compression"
+    type: boolean
+    default: true
+  - key: appGrp
+    label: "App Group"
+    type: text
+    default: "global"
+  - key: failureCodes
+    label: "Failure Codes"
+    type: text
+    default: "404,500"
+  - key: nfServiceType
+    label: "NF Service Type"
+    type: select
+    options: ["nfservices", "nfservicelist", "both"]
+    default: "nfservices"

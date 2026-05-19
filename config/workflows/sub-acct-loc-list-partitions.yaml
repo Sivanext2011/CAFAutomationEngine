@@ -1,0 +1,9 @@
+name: "Subscriber Account Location - List Partitions"
+description: "List active partitions"
+category: "sub-acct-loc"
+
+steps:
+  - id: list
+    type: execute
+    cli: bamctl
+    args: ["subscriber-account-location", "list-partitions"]

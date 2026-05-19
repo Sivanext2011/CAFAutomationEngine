@@ -1,0 +1,89 @@
+name: "SDP Integration"
+category: "sdp"
+icon: "🔗"
+description: "External Rating - SDP Realm and Peer configuration"
+
+workflows:
+  deploy: sdp-deploy
+  list-realms: sdp-list-realms
+  list-peers: sdp-list-peers
+
+settings:
+  - key: transport
+    label: "Transport"
+    type: select
+    options: ["sctp", "tcp"]
+    default: "sctp"
+  - key: port
+    label: "Port"
+    type: text
+    default: "3868"
+  - key: strategy
+    label: "Strategy"
+    type: select
+    options: ["round-robin", "failover", "failover-failback"]
+    default: "round-robin"
+  - key: applications
+    label: "Applications"
+    type: text
+    default: "16777232,16777359,16777302,16777304,16777361"
+  - key: initiateConnection
+    label: "Initiate Connection"
+    type: boolean
+    default: true
+  - key: raiseAlarm
+    label: "Raise Alarm"
+    type: boolean
+    default: true
+
+fields:
+  - key: appGrps
+    label: "App Groups (comma-sep)"
+    type: text
+    required: true
+    default: "cha1"
+    placeholder: "cha1, cha2"
+  - key: realm
+    label: "Realm"
+    type: text
+    required: true
+    placeholder: "sdp01.realm.com"
+  - key: sdpIds
+    label: "SDP IDs"
+    type: text
+    placeholder: "sdp01.cs."
+  - key: idx1Hosts
+    label: "Index 1 Peer Hosts"
+    type: text
+    required: true
+    placeholder: "hosta.com, hostb.com"
+  - key: idx1ConnectIps
+    label: "Index 1 Connect IPs"
+    type: text
+    placeholder: "10.1.1.1,10.1.1.2"
+  - key: idx2Hosts
+    label: "Index 2 Peer Hosts (failover)"
+    type: text
+    placeholder: "hostc.com, hostd.com"
+  - key: idx2ConnectIps
+    label: "Index 2 Connect IPs"
+    type: text
+    placeholder: "10.1.1.5,10.1.1.6"
+
+table_columns:
+  realms:
+    - key: realm
+      label: "Realm"
+    - key: appGrp
+      label: "App Group"
+    - key: sdp_id
+      label: "SDP IDs"
+    - key: strategy
+      label: "Strategy"
+  peers:
+    - key: peer
+      label: "Peer URI"
+    - key: appGrp
+      label: "App Group"
+    - key: connectAddresses
+      label: "Connect IPs"

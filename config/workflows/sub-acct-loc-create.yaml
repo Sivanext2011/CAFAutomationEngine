@@ -1,0 +1,10 @@
+name: "Subscriber Account Location - Create"
+description: "Create subscriber account location mapping"
+category: "sub-acct-loc"
+
+steps:
+  - id: create
+    type: execute
+    cli: bamctl
+    args: ["subscriber-account-location", "create"]
+    stdin: "{{input}}"

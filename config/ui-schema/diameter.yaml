@@ -1,0 +1,35 @@
+name: "Diameter Integration"
+category: "diameter"
+icon: "⚡"
+description: "Diameter proxy and peer management"
+
+workflows:
+  bulk-add: diameter-bulk-add
+  peer-status: diameter-peer-status
+
+fields:
+  - key: appGrp
+    label: "App Group"
+    type: text
+    default: "cha1"
+  - key: transport
+    label: "Transport"
+    type: select
+    options: ["tcp", "sctp"]
+    default: "tcp"
+  - key: port
+    label: "Port"
+    type: text
+    default: "3868"
+  - key: interface
+    label: "Interface"
+    type: select
+    options: ["Gy", "Ro", "SCAPv2", "Sy", "ESy", "Other"]
+    default: "Gy"
+  - key: host
+    label: "Peer Host"
+    type: text
+    required: true
+  - key: realm
+    label: "Realm"
+    type: text

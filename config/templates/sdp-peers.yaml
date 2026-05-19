@@ -1,0 +1,9 @@
+type: loop
+items_key: peers
+item_template:
+  mapping:
+    peer: $peer
+    appGrp: $appGrp
+    initiateConnection: $initiateConnection
+    raiseAlarm: $raiseAlarm
+    connectAddresses: $connectAddresses

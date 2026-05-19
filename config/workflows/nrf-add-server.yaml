@@ -1,0 +1,23 @@
+name: "NRF Add Server"
+description: "Add NRF server configuration"
+category: "nrf"
+
+steps:
+  - id: validate
+    type: validate
+    rules: nrf-server
+    input: "{{input}}"
+    on_fail: stop
+
+  - id: transform
+    type: transform
+    template: nrf-server
+    input: "{{input}}"
+    output: payload
+
+  - id: add-server
+    type: execute
+    cli: beamctl
+    args: ["nrf-config", "add-nrf-server"]
+    stdin: "{{payload}}"
+    on_fail: stop

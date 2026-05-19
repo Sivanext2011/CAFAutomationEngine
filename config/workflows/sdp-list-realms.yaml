@@ -1,0 +1,9 @@
+name: "SDP List Realms"
+description: "List current SDP external rating realms"
+category: "sdp"
+
+steps:
+  - id: list-realms
+    type: execute
+    cli: beamctl
+    args: ["external-rating", "list-realms"]

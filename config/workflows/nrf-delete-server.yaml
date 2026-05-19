@@ -1,0 +1,9 @@
+name: "NRF Delete Server"
+description: "Delete NRF server by ID"
+category: "nrf"
+
+steps:
+  - id: delete
+    type: execute
+    cli: beamctl
+    args: ["nrf-config", "delete-nrf-server", "{{input.server_id}}"]

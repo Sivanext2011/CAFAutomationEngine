@@ -1,0 +1,10 @@
+name: "Diameter Peer Status"
+description: "Check diameter peer link status"
+category: "diameter"
+
+steps:
+  - id: peerlist
+    type: execute
+    cli: kubectl
+    args: ["--kubeconfig", "bin/kubeconfig", "-n", "{{input.namespace}}", "exec", "-it", "eric-bss-cha-diameter-lb-0", "--", "client", "peerlist"]
+    use_script_tty: true

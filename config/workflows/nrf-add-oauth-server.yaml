@@ -1,0 +1,16 @@
+name: "NRF Add OAuth Server"
+description: "Add NRF OAuth server"
+category: "nrf"
+
+steps:
+  - id: transform
+    type: transform
+    template: nrf-oauth-server
+    input: "{{input}}"
+    output: payload
+
+  - id: add
+    type: execute
+    cli: beamctl
+    args: ["nrf-config", "add-nrf-oauth-server"]
+    stdin: "{{payload}}"

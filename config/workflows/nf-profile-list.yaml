@@ -1,0 +1,9 @@
+name: "NF Profile List"
+description: "List NF Profile configuration"
+category: "nrf"
+
+steps:
+  - id: list
+    type: execute
+    cli: beamctl
+    args: ["nf-profile-config", "list-nf-profile-config"]

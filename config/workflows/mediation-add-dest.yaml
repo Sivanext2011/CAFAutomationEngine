@@ -1,0 +1,10 @@
+name: "Mediation - Add Destination"
+description: "Add publishing destination config"
+category: "mediation"
+
+steps:
+  - id: add-dest
+    type: execute
+    cli: beamctl
+    args: ["pub-dest-config-v2", "add-config", "--customer-partition", "{{input.customerPartition}}"]
+    stdin: "{{input.payload}}"

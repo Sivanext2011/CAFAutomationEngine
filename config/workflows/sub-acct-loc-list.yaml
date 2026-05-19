@@ -1,0 +1,9 @@
+name: "Subscriber Account Location - List"
+description: "List all subscriber account location mappings"
+category: "sub-acct-loc"
+
+steps:
+  - id: list
+    type: execute
+    cli: bamctl
+    args: ["subscriber-account-location", "list"]

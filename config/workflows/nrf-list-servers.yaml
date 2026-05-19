@@ -1,0 +1,9 @@
+name: "NRF List Servers"
+description: "List NRF servers"
+category: "nrf"
+
+steps:
+  - id: list
+    type: execute
+    cli: beamctl
+    args: ["nrf-config", "list-nrf-servers"]

@@ -1,0 +1,10 @@
+name: "NF Profile Update"
+description: "Update NF Profile configuration"
+category: "nrf"
+
+steps:
+  - id: update
+    type: execute
+    cli: beamctl
+    args: ["nf-profile-config", "update-nf-profile-config", "{{input.app_group}}"]
+    stdin: "{{input.payload}}"

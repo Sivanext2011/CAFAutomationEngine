@@ -1,0 +1,11 @@
+type: loop
+items_key: entries
+item_template:
+  mapping:
+    realm: $realm
+    appGrp: $appGrp
+    sdp_id: $sdpIds
+    applications: $applications
+    initiateConnection: $initiateConnection
+    strategy: $strategy
+    addresses: $addresses

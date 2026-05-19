@@ -1,0 +1,9 @@
+type: map
+mapping:
+  address: $address
+  secured: $secured
+  appGrp: $appGrp
+  failureCodes: $failureCodes
+defaults:
+  secured: true
+  appGrp: "global"

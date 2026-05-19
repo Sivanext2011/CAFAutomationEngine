@@ -1,0 +1,9 @@
+name: "SDP List Peers"
+description: "List current SDP external rating peers"
+category: "sdp"
+
+steps:
+  - id: list-peers
+    type: execute
+    cli: beamctl
+    args: ["external-rating", "list-peers"]

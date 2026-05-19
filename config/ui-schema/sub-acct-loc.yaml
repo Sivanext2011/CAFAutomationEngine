@@ -1,0 +1,25 @@
+name: "Subscriber Account Location"
+category: "sub-acct-loc"
+icon: "📍"
+description: "SDP Name to IP/Partition mapping"
+
+workflows:
+  create: sub-acct-loc-create
+  list: sub-acct-loc-list
+  list-partitions: sub-acct-loc-list-partitions
+
+fields:
+  - key: name
+    label: "SDP Name"
+    type: text
+    required: true
+    placeholder: "sdp01.cs."
+  - key: ip
+    label: "IP Address"
+    type: text
+    required: true
+    placeholder: "10.0.0.1"
+  - key: partitionId
+    label: "Partition ID"
+    type: text
+    default: "1"

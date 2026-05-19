@@ -1,0 +1,39 @@
+name: "Mediation (EDM)"
+category: "mediation"
+icon: "📤"
+description: "Publishing destination and transform configuration"
+
+workflows:
+  add-dest: mediation-add-dest
+  list-dest: mediation-list-dest
+
+fields:
+  - key: customerPartition
+    label: "Customer Partition"
+    type: text
+    required: true
+    default: "1"
+  - key: sftpHost
+    label: "SFTP Hostname"
+    type: text
+    required: true
+  - key: sftpUser
+    label: "SFTP Username"
+    type: text
+    required: true
+  - key: sftpPassword
+    label: "SFTP Password"
+    type: password
+  - key: sftpPort
+    label: "SFTP Port"
+    type: text
+    default: "22"
+  - key: sftpDestFolder
+    label: "Destination Folder"
+    type: text
+    required: true
+    placeholder: "/upload/cdr/"
+  - key: sftpErrFolder
+    label: "Error Folder"
+    type: text
+    placeholder: "/upload/cdr_error/"

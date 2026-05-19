@@ -1,0 +1,36 @@
+name: "SDP Deploy"
+description: "Deploy SDP external rating realms and peers"
+category: "sdp"
+
+steps:
+  - id: validate
+    type: validate
+    rules: sdp-deploy
+    input: "{{input}}"
+    on_fail: stop
+
+  - id: transform-realms
+    type: transform
+    template: sdp-realms
+    input: "{{input}}"
+    output: realms_json
+
+  - id: transform-peers
+    type: transform
+    template: sdp-peers
+    input: "{{input}}"
+    output: peers_json
+
+  - id: deploy-realms
+    type: execute
+    cli: beamctl
+    args: ["external-rating", "update-realms"]
+    stdin: "{{realms_json}}"
+    on_fail: stop
+
+  - id: deploy-peers
+    type: execute
+    cli: beamctl
+    args: ["external-rating", "update-peers"]
+    stdin: "{{peers_json}}"
+    on_fail: stop

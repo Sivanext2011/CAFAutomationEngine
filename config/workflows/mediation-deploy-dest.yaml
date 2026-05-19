@@ -1,0 +1,18 @@
+name: "Mediation - Add Destination (Full)"
+description: "Build and deploy SFTP destination config"
+category: "mediation"
+
+steps:
+  - id: build-config
+    type: plugin
+    module: engine.plugins.mediation_plugin
+    function: build_dest_config
+    input: "{{input}}"
+    output: dest_config
+    on_fail: stop
+
+  - id: deploy
+    type: execute
+    cli: beamctl
+    args: ["pub-dest-config-v2", "add-config", "--customer-partition", "{{input.partitionId}}"]
+    stdin: "{{dest_config}}"

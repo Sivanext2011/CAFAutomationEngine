@@ -1,0 +1,9 @@
+name: "Mediation - Get Destination Config"
+description: "Get publishing destination config for a partition"
+category: "mediation"
+
+steps:
+  - id: get
+    type: execute
+    cli: beamctl
+    args: ["pub-dest-config-v2", "get-config", "--customer-partition", "{{input.partition}}"]

@@ -1,0 +1,10 @@
+name: "Diameter Set Own Identity"
+description: "Set own diameter identity for DLB"
+category: "diameter"
+
+steps:
+  - id: set
+    type: execute
+    cli: beamctl
+    args: ["diameter-config", "add-own-diameter-identity"]
+    stdin: "{{input}}"

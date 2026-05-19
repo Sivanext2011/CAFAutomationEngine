@@ -1,0 +1,9 @@
+name: "Subscriber Account Location - Delete"
+description: "Delete a subscriber account location mapping"
+category: "sub-acct-loc"
+
+steps:
+  - id: delete
+    type: execute
+    cli: bamctl
+    args: ["subscriber-account-location", "delete", "{{input.name}}"]

@@ -78,6 +78,8 @@ async def run_workflow(workflow_id: str, user_input: dict, session_id: Optional[
                 result = await _run_validate_step(resolved_step, context)
             elif step_type == "loop":
                 result = await _run_loop_step(resolved_step, context, session_id)
+            elif step_type == "plugin":
+                result = await _run_plugin_step(resolved_step, context)
             else:
                 result = {"status": "failed", "error": f"Unknown step type: {step_type}"}
 
@@ -195,3 +197,35 @@ def list_workflows() -> list:
             "category": wf.get("category", "general"),
         })
     return workflows
+
+
+async def _run_plugin_step(step: dict, context: dict) -> dict:
+    """Execute a Python plugin function."""
+    import importlib
+    module_path = step.get("module", "")  # e.g., "engine.plugins.sdp_plugin"
+    function_name = step.get("function", "")  # e.g., "build_sdp_config"
+    input_ref = step.get("input", "{{input}}")
+    output_key = step.get("output", "plugin_result")
+
+    input_data = resolve_vars(input_ref, context)
+    if isinstance(input_data, str):
+        try:
+            input_data = json.loads(input_data)
+        except:
+            pass
+
+    try:
+        mod = importlib.import_module(module_path)
+        func = getattr(mod, function_name)
+        # Support both sync and async functions
+        import asyncio
+        if asyncio.iscoroutinefunction(func):
+            result = await func(input_data)
+        else:
+            result = func(input_data)
+
+        context["results"][output_key] = result
+        context[output_key] = result
+        return {"status": "success", "output_key": output_key, "data": result}
+    except Exception as e:
+        return {"status": "failed", "error": str(e)}

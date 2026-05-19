@@ -1,0 +1,9 @@
+name: "NRF Registration Properties - List"
+description: "List NRF registration properties"
+category: "nrf"
+
+steps:
+  - id: list
+    type: execute
+    cli: beamctl
+    args: ["nrf-config", "list-registration-properties"]

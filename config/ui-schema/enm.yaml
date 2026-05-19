@@ -1,0 +1,56 @@
+name: "ENM Integration"
+category: "enm"
+icon: "📡"
+description: "SNMP Alarm Provider config for ENM"
+
+workflows:
+  deploy: enm-generate
+
+fields:
+  - key: oamIngressIp
+    label: "OAM Ingress IP"
+    type: text
+    required: true
+    placeholder: "10.0.0.100"
+  - key: enmFmVip
+    label: "ENM FM VIP"
+    type: text
+    required: true
+    placeholder: "10.0.0.200"
+  - key: enmPort
+    label: "Trap Port"
+    type: text
+    default: "162"
+  - key: version
+    label: "SNMP Version"
+    type: select
+    options: ["v2c", "v3"]
+    default: "v2c"
+  - key: community
+    label: "Community String"
+    type: text
+    default: "public"
+  - key: userName
+    label: "Username (v3)"
+    type: text
+  - key: securityLevel
+    label: "Security Level (v3)"
+    type: select
+    options: ["noAuthNoPriv", "authNoPriv", "authPriv"]
+    default: "authPriv"
+  - key: authProtocol
+    label: "Auth Protocol"
+    type: select
+    options: ["SHA", "MD5"]
+    default: "SHA"
+  - key: authPassword
+    label: "Auth Password"
+    type: password
+  - key: privProtocol
+    label: "Priv Protocol"
+    type: select
+    options: ["AES", "DES"]
+    default: "AES"
+  - key: privPassword
+    label: "Priv Password"
+    type: password

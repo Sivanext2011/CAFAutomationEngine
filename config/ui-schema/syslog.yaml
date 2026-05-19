@@ -1,0 +1,43 @@
+name: "Syslog Integration"
+category: "syslog"
+icon: "📋"
+description: "Log Transformer syslog egress configuration"
+
+workflows:
+  deploy: syslog-generate
+
+fields:
+  - key: host
+    label: "Syslog Host"
+    type: text
+    required: true
+    placeholder: "syslog.example.com"
+  - key: port
+    label: "Port"
+    type: text
+    default: "514"
+  - key: protocol
+    label: "Protocol"
+    type: select
+    options: ["udp", "tcp"]
+    default: "udp"
+  - key: tlsEnabled
+    label: "TLS Enabled"
+    type: boolean
+    default: false
+  - key: trustListName
+    label: "Trust List Name"
+    type: text
+    default: "syslog-ca-list"
+  - key: filterAudit
+    label: "Filter Audit Logs"
+    type: boolean
+    default: true
+  - key: filterSecurity
+    label: "Filter Security Logs"
+    type: boolean
+    default: true
+  - key: filterAll
+    label: "All Logs (no filter)"
+    type: boolean
+    default: false

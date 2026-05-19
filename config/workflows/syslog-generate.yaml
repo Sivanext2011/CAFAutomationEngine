@@ -1,0 +1,19 @@
+name: "Syslog Generate Config"
+description: "Generate syslog egress YAML and optionally push to Git"
+category: "syslog"
+
+steps:
+  - id: generate
+    type: plugin
+    module: engine.plugins.syslog_plugin
+    function: generate_syslog_yaml
+    input: "{{input}}"
+    output: syslog_yaml
+    on_fail: stop
+
+  - id: push-to-git
+    type: plugin
+    module: engine.plugins.git_plugin
+    function: push_to_git
+    input: "{{input.git}}"
+    condition: "{{input.git.repoUrl}}"

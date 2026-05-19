@@ -1,0 +1,19 @@
+name: "ENM Generate SNMP Config"
+description: "Generate SNMP alarm provider YAML and optionally push to Git"
+category: "enm"
+
+steps:
+  - id: generate
+    type: plugin
+    module: engine.plugins.enm_plugin
+    function: generate_snmp_yaml
+    input: "{{input}}"
+    output: enm_yaml
+    on_fail: stop
+
+  - id: push-to-git
+    type: plugin
+    module: engine.plugins.git_plugin
+    function: push_to_git
+    input: "{{input.git}}"
+    condition: "{{input.git.repoUrl}}"

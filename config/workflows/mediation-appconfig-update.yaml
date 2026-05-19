@@ -1,0 +1,10 @@
+name: "Mediation - App Config Update"
+description: "Update publishing app config"
+category: "mediation"
+
+steps:
+  - id: update
+    type: execute
+    cli: beamctl
+    args: ["pub-appconfig-v2", "update"]
+    stdin: "{{input}}"

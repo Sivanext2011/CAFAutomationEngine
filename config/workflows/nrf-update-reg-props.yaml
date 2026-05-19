@@ -1,0 +1,10 @@
+name: "NRF Registration Properties - Update"
+description: "Update NRF registration properties"
+category: "nrf"
+
+steps:
+  - id: update
+    type: execute
+    cli: beamctl
+    args: ["nrf-config", "update-registration-properties"]
+    stdin: "{{input}}"

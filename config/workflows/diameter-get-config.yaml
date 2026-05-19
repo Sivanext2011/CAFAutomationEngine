@@ -1,0 +1,9 @@
+name: "Diameter Get All Config"
+description: "Get all diameter configuration"
+category: "diameter"
+
+steps:
+  - id: get
+    type: execute
+    cli: beamctl
+    args: ["diameter-config", "get-all-diameter-config"]

@@ -1,0 +1,9 @@
+name: "Mediation - App Config Get"
+description: "Get publishing app config"
+category: "mediation"
+
+steps:
+  - id: get
+    type: execute
+    cli: beamctl
+    args: ["pub-appconfig-v2", "get"]

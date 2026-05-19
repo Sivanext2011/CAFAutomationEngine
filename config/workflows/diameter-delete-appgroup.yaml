@@ -1,0 +1,9 @@
+name: "Diameter Delete AppGroup"
+description: "Delete a diameter appgroup"
+category: "diameter"
+
+steps:
+  - id: delete
+    type: execute
+    cli: beamctl
+    args: ["diameter-config", "delete-diameter-appgroup", "{{input.appGrp}}"]

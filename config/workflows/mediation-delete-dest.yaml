@@ -1,0 +1,9 @@
+name: "Mediation - Delete Destination"
+description: "Delete publishing destination for a partition"
+category: "mediation"
+
+steps:
+  - id: delete
+    type: execute
+    cli: beamctl
+    args: ["pub-dest-config-v2", "delete-config", "{{input.partition}}"]
